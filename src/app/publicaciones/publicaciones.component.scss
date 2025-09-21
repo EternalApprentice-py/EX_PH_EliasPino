@@ -1,0 +1,75 @@
+// Estado vacío
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  text-align: center;
+  padding: 20px;
+
+  ion-icon {
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    color: var(--ion-color-dark);
+    margin: 16px 0 8px 0;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+// Items de publicaciones
+.publicacion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin: 8px 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  ion-label {
+    h2 {
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--ion-color-medium-shade);
+      margin-bottom: 4px;
+      
+      &.fecha {
+        font-size: 0.9em;
+        color: var(--ion-color-medium);
+        font-style: italic;
+      }
+    }
+  }
+
+  .aviso-imagen {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    margin-right: 16px;
+    object-fit: cover;
+  }
+}
+
+// Botón flotante
+ion-fab {
+  ion-fab-button {
+    --background: var(--ion-color-primary);
+    --color: white;
+  }
+}
+
+// Para centrar el título
+.titulo-centro {
+  text-align: center;
+  font-weight: bold;
+}

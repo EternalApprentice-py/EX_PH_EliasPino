@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="titulo-centro">
+      Publicaciones
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Mensaje cuando no hay publicaciones -->
+  <div *ngIf="avisos.length === 0" class="empty-state">
+    <ion-icon name="document-text-outline" size="large"></ion-icon>
+    <h3>No hay publicaciones</h3>
+    <p>Crea tu primera publicación para la comunidad</p>
+  </div>
+
+  <!-- Lista de publicaciones -->
+  <ion-list *ngIf="avisos.length > 0">
+    <ion-item *ngFor="let aviso of avisos" class="publicacion-item">
+      <ion-img 
+        *ngIf="aviso.imagen" 
+        [src]="aviso.imagen" 
+        alt="Imagen del aviso"
+        class="aviso-imagen">
+      </ion-img>
+      
+      <ion-label class="ion-text-wrap">
+        <h2>{{ aviso.titulo }}</h2>
+        <p>{{ aviso.descripcion }}</p>
+        <p class="fecha">{{ aviso.fecha | fechaFormato }}</p>
+      </ion-label>
+      
+      <ion-button 
+        fill="clear" 
+        color="blue" 
+        slot="end"
+        (click)="confirmarEliminacion(aviso)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <!-- Botón flotante para agregar publicación -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="navegarACrearAviso()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

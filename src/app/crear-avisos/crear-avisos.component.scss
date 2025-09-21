@@ -1,0 +1,70 @@
+// Mensajes de error
+.error-message {
+  padding: 8px 16px 0;
+  
+  p {
+    color: var(--ion-color-danger);
+    font-size: 0.9em;
+    margin: 4px 0;
+  }
+}
+
+// Items del formulario
+ion-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 16px;
+
+  ion-label {
+    font-weight: 600;
+    color: var(--ion-color-dark);
+  }
+
+  ion-input {
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+  }
+}
+
+// Preview de imagen
+.imagen-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px dashed var(--ion-color-medium);
+  border-radius: 8px;
+
+  ion-img {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  ion-button {
+    --color: var(--ion-color-danger);
+  }
+}
+
+// Botones de acción
+.botones-accion {
+  margin-top: 32px;
+  padding: 0 16px;
+
+  ion-button {
+    margin-bottom: 12px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Espaciado general
+ion-content {
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+}

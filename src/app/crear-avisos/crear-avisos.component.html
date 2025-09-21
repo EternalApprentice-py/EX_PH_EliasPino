@@ -1,0 +1,103 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/publicaciones"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="formularioAviso" (ngSubmit)="crearAviso()">
+    
+    <!-- Campo Título -->
+    <ion-item>
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input 
+        type="text" 
+        formControlName="titulo"
+        placeholder="Ingrese el título del aviso"
+        maxlength="100">
+      </ion-input>
+    </ion-item>
+    
+    <!-- VALIDACION 1: Mensaje de error para título -->
+    <div *ngIf="formularioAviso.get('titulo')?.invalid && formularioAviso.get('titulo')?.touched" 
+         class="error-message">
+      <p *ngIf="formularioAviso.get('titulo')?.errors?.['required']">
+        El título es obligatorio
+      </p>
+      <p *ngIf="formularioAviso.get('titulo')?.errors?.['minlength']">
+        El título debe tener al menos 5 caracteres
+      </p>
+    </div>
+
+    <!-- Campo Descripción -->
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-input 
+        type="text"
+        formControlName="descripcion"
+        placeholder="Ingrese la descripción del aviso"
+        maxlength="500">
+      </ion-input>
+    </ion-item>
+    
+    <!-- VALIDACION 2: Mensaje de error para descripción -->
+    <div *ngIf="formularioAviso.get('descripcion')?.invalid && formularioAviso.get('descripcion')?.touched" 
+         class="error-message">
+      <p *ngIf="formularioAviso.get('descripcion')?.errors?.['required']">
+        La descripción es obligatoria
+      </p>
+      <p *ngIf="formularioAviso.get('descripcion')?.errors?.['minlength']">
+        La descripción debe tener al menos 20 caracteres
+      </p>
+    </div>
+
+    <!-- Sección de imagen -->
+    <ion-item lines="none">
+      <ion-button 
+        expand="block" 
+        fill="clear" 
+        (click)="capturarFoto()">        
+        <ion-icon name="camera-outline" slot="start"></ion-icon>
+        FOTOGRAFÍA
+      </ion-button>
+    </ion-item>
+
+
+    <!-- Mostrar imagen capturada -->
+    <div *ngIf="imagenCapturada" class="imagen-preview">
+      <ion-img [src]="imagenCapturada" alt="Imagen capturada"></ion-img>
+      <ion-button 
+        fill="clear" 
+        color="danger" 
+        (click)="eliminarImagen()">
+        <ion-icon name="trash-outline"></ion-icon>
+        Quitar imagen
+      </ion-button>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="botones-accion">
+      <ion-button 
+        expand="block" 
+        type="submit"
+        [disabled]="formularioAviso.invalid || guardando">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        {{ guardando ? 'Guardando...' : 'Guardar Aviso' }}
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        color="medium"
+        (click)="cancelar()">
+        <ion-icon name="close-outline" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>
+
